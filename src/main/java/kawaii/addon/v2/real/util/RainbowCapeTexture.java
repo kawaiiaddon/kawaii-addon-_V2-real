@@ -1,7 +1,7 @@
 package kawaii.addon.v2.real.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.DynamicTexture; //todo : removed in 26.4
 import net.minecraft.resources.Identifier;
 
 import java.awt.Color;

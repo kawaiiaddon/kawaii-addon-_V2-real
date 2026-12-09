@@ -1,12 +1,15 @@
 package kawaii.addon.v2.real.mixin;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
+import net.minecraft.client.gui.components.debug.DebugGroupContents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import kawaii.addon.v2.real.modules.CoordSpoofer;
@@ -64,7 +67,7 @@ public class DebugHudMixin {
         }
     }
 
-   //26.2 & 26.1.2
+    //26.2 & 26.1.2
     @Inject(
         method = "extractLines(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/List;Z)V",
         at = @At("HEAD"),
@@ -82,5 +85,19 @@ public class DebugHudMixin {
     )
     private void kawaii$spoofCoordLines4Arg(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft, int scaledScreenWidth, CallbackInfo ci) {
         kawaii$spoofLines(lines);
+    }
+
+    //todo : make this work with older versions
+    //26.4
+    @Redirect(
+        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/components/debug/DebugColumn;add(Lnet/minecraft/client/gui/components/debug/DebugGroupContents;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
+        ),
+        require = 0
+    )
+    private void kawaii$spoofColumnAdd(net.minecraft.client.gui.components.debug.DebugColumn instance, DebugGroupContents contents, GuiGraphicsExtractor graphics, Font font, int scaledScreenWidth) {
+        kawaii$spoofLines(contents.lines());
     }
 }

@@ -25,8 +25,28 @@ public class PauseScreenMixin {
     @Unique
     private static final int MARGIN = 8;
 
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void kawaii$renderBottomRightImage(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    //26.4
+    @Inject(
+        method = "extractRenderState",
+        at = @At("TAIL"),
+        require = 0
+    )
+    private void kawaii$renderBottomRightImage_IIF(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        kawaii$renderBottomRightImage(graphics);
+    }
+
+    //26.1.2, 26.2, 26.3
+    @Inject(
+        method = "extractRenderState",
+        at = @At("TAIL"),
+        require = 0
+    )
+    private void kawaii$renderBottomRightImage_IIFZ(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, boolean partialTick, CallbackInfo ci) {
+        kawaii$renderBottomRightImage(graphics);
+    }
+
+    @Unique
+    private void kawaii$renderBottomRightImage(GuiGraphicsExtractor graphics) {
         KawaiiTweaks tweaks = Modules.get().get(KawaiiTweaks.class);
         if (tweaks == null || tweaks.wmToggle()) {
             return;
@@ -41,7 +61,7 @@ public class PauseScreenMixin {
         int y = self.height - IMAGE_HEIGHT - MARGIN;
 
         graphics.blit(
-            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, //todo : fix in 26.4 is removed
             MY_IMAGE,
             x, y,
             0.0F, 0.0F,

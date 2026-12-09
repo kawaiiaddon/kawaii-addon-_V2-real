@@ -25,6 +25,7 @@ public class InventoryScreenMixin {
     @Unique
     private static final int MARGIN = 8;
 
+    //todo : add inject for 26.4
     @Inject(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
         at = @At("TAIL")
@@ -41,7 +42,7 @@ public class InventoryScreenMixin {
         int y = self.height - IMAGE_HEIGHT - MARGIN;
 
         graphics.blit(
-            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, //todo : fix in 26.4 is removed
             MY_IMAGE,
             x, y,
             0.0F, 0.0F,

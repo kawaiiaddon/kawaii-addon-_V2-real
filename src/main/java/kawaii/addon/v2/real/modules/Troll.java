@@ -24,11 +24,11 @@ public class Troll extends Module {
     }
 
     private int ticksSinceLastInput = 0;
-    private static final int IDLE_THRESHOLD = 2400; 
+    private static final int IDLE_THRESHOLD = 2400;
 
     private static final String CHAT_TRIGGER = "i like turtles";
     private static final String CHAT_REPLY = "nya";
-    private static final int REPLY_COOLDOWN = 40; 
+    private static final int REPLY_COOLDOWN = 40;
     private int replyCooldown = 0;
 
     @SuppressWarnings("unused")
@@ -95,7 +95,7 @@ public class Troll extends Module {
 
             mc.getSoundManager().play(
                 SimpleSoundInstance.forUI(
-                    soundToPlay.sound,
+                    soundToPlay.sound, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
                     (float) pitch,
                     (float) volume
                 )

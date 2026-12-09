@@ -5,8 +5,8 @@ import com.ibasco.image.gif.GifImageReader;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.RenderPipelines; //todo : removed in 26.4
+import net.minecraft.client.renderer.texture.DynamicTexture; //todo : removed in 26.4
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 

@@ -92,7 +92,7 @@ public class OnDeathSFX extends Module {
 
             mc.getSoundManager().play(
                 SimpleSoundInstance.forUI(
-                    soundToPlay.sound,
+                    soundToPlay.sound, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
                     pitch.get().floatValue(),
                     volume.get().floatValue()
                 )

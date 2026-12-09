@@ -84,7 +84,7 @@ public class HeadPatTurn extends Module {
         if (spinSound != null) return;
 
         spinSound = SimpleSoundInstance.forUI(
-            SPINNY_SOUND,
+            SPINNY_SOUND, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
             pitch.get().floatValue(),
             volume.get().floatValue()
         );
