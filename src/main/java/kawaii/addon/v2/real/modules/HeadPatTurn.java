@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 import static kawaii.addon.v2.real.util.FilePath.space;
+import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
 public class HeadPatTurn extends Module {
     private final SettingGroup sg = settings.getDefaultGroup();
@@ -83,8 +84,8 @@ public class HeadPatTurn extends Module {
     private void startSound() {
         if (spinSound != null) return;
 
-        spinSound = SimpleSoundInstance.forUI(
-            SPINNY_SOUND, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
+        spinSound = createUISound(
+            SPINNY_SOUND,
             pitch.get().floatValue(),
             volume.get().floatValue()
         );

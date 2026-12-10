@@ -5,12 +5,12 @@ import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static kawaii.addon.v2.real.util.FilePath.space;
+import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
 public class OnDeathSFX extends Module {
 
@@ -91,11 +91,7 @@ public class OnDeathSFX extends Module {
             }
 
             mc.getSoundManager().play(
-                SimpleSoundInstance.forUI(
-                    soundToPlay.sound, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
-                    pitch.get().floatValue(),
-                    volume.get().floatValue()
-                )
+                createUISound(soundToPlay.sound, pitch.get().floatValue(), volume.get().floatValue())
             );
         }
         wasDead = dead;

@@ -1,19 +1,18 @@
 package kawaii.addon.v2.real.mixin;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
-import net.minecraft.client.gui.components.debug.DebugGroupContents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import kawaii.addon.v2.real.modules.CoordSpoofer;
 import kawaii.addon.v2.real.util.MathSecret;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import java.util.List;
 import java.util.Locale;
@@ -87,9 +86,8 @@ public class DebugHudMixin {
         kawaii$spoofLines(lines);
     }
 
-    //todo : make this work with older versions
     //26.4
-    @Redirect(
+    @ModifyArgs(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At(
             value = "INVOKE",
@@ -97,7 +95,22 @@ public class DebugHudMixin {
         ),
         require = 0
     )
-    private void kawaii$spoofColumnAdd(net.minecraft.client.gui.components.debug.DebugColumn instance, DebugGroupContents contents, GuiGraphicsExtractor graphics, Font font, int scaledScreenWidth) {
-        kawaii$spoofLines(contents.lines());
+    private void kawaii$spoofColumnAdd(Args args) {
+        Object contents = args.get(0);
+        if (contents == null) return;
+        try {
+            java.lang.reflect.Method m;
+            try {
+                m = contents.getClass().getMethod("lines");
+            } catch (NoSuchMethodException e) {
+                m = contents.getClass().getDeclaredMethod("lines");
+                m.setAccessible(true);
+            }
+            Object out = m.invoke(contents);
+            if (out instanceof List<?>) {
+                //noinspection unchecked
+                kawaii$spoofLines((List<String>) out);
+            }
+        } catch (Throwable ignored) {}
     }
 }

@@ -9,7 +9,6 @@ import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
@@ -17,6 +16,7 @@ import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static kawaii.addon.v2.real.util.FilePath.space;
+import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
 public class Troll extends Module {
     public Troll() {
@@ -94,11 +94,7 @@ public class Troll extends Module {
             double pitch = 1.0;
 
             mc.getSoundManager().play(
-                SimpleSoundInstance.forUI(
-                    soundToPlay.sound, //todo : 'forUI(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, float, float)' in 'net.minecraft.client.resources.sounds.SimpleSoundInstance' cannot be applied to '(net.minecraft.sounds.SoundEvent, float, float)'
-                    (float) pitch,
-                    (float) volume
-                )
+                createUISound(soundToPlay.sound, (float) pitch, (float) volume)
             );
         }
     }
