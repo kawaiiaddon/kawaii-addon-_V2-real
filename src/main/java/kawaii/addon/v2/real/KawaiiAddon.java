@@ -49,6 +49,7 @@ public class KawaiiAddon extends MeteorAddon {
         Modules.get().add(new ActionBarCensor());
         Modules.get().add(new BowInstaPop());
         Modules.get().add(new BlockTrap());
+        Modules.get().add(new AntiArmor());
 
         // Commands
         Commands.add(new Cuddle());
