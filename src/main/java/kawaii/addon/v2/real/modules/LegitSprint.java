@@ -8,9 +8,8 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.orbit.EventPriority;
-//why :sob:
 
-//why huh? meteor client auto-sprint is kinda to blatant.
+@SuppressWarnings("unused")
 public class LegitSprint extends Module {
 
     public LegitSprint() {
@@ -25,7 +24,6 @@ public class LegitSprint extends Module {
         .build()
     );
 
-    @SuppressWarnings("unused")
     @EventHandler(priority = EventPriority.HIGH)
     private void onTickMovement(TickEvent.Post event) {
         mc.options.keySprint.setDown(mc.player != null && mc.isWindowActive() && !(nowatersprint.get() && mc.player.isInWater()));

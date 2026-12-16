@@ -30,7 +30,7 @@ public class OnDeathSFX extends Module {
             .name("death-sound")
             .description("funny sounds.")
             .defaultValue(DeathSound.FAHHH)
-            .visible(() -> !random.get()) //hide when random = true       fuck ass ai comment...
+            .visible(() -> !random.get())
             .build()
     );
 
@@ -54,9 +54,7 @@ public class OnDeathSFX extends Module {
         .build()
     );
 
-
-
-    public enum DeathSound {
+    private enum DeathSound {
         FAHHH(space, "fahhh_event"),
         VINEBOOM(space, "vine_boom_event"),
         METAL_PIPE(space, "metal-pipe_drop_event"),

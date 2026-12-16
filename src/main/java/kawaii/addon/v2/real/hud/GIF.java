@@ -81,7 +81,7 @@ public class GIF extends HudElement {
     private Identifier textureId;
     private String currentFile;
 
-    public enum gifs {
+    private enum gifs {
         uwu, cat, meow1, meow2
     }
 

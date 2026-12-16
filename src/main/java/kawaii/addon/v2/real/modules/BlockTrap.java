@@ -22,6 +22,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 import java.util.*;
 
+@SuppressWarnings("unused")
 public class BlockTrap extends Module {
 
     public BlockTrap() {
@@ -89,7 +90,7 @@ public class BlockTrap extends Module {
         .build()
     );
 
-    public enum SwapMode {
+    private enum SwapMode {
         Normal,
         Silent
     }
@@ -128,7 +129,7 @@ public class BlockTrap extends Module {
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre event) {
+    private void onTick(TickEvent.Pre ignoredEvent) {
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
 
         if (timer > 0) {

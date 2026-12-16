@@ -16,9 +16,10 @@ import net.minecraft.tags.ItemTags;
 
 import java.util.Objects;
 
+@SuppressWarnings("unused")
 public class SwordSwap extends Module {
 
-    public enum SwapMode {
+    private enum SwapMode {
         Normal,
         Silent,
         GhostHand
@@ -55,9 +56,8 @@ public class SwordSwap extends Module {
         useTicks = 0;
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
-    private void onTick(TickEvent.Pre event) {
+    private void onTick(TickEvent.Pre ignoredEvent) {
         if (mc.player == null || mc.getConnection() == null) return;
 
         int currentSlot = mc.player.getInventory().getSelectedSlot();
@@ -103,7 +103,6 @@ public class SwordSwap extends Module {
         }
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onSendPacket(PacketEvent.Send event) {
         if (mode.get() != SwapMode.GhostHand || !swapped) return;

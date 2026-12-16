@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import static kawaii.addon.v2.real.util.FilePath.space;
 import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
+@SuppressWarnings("unused")
 public class HeadPatTurn extends Module {
     private final SettingGroup sg = settings.getDefaultGroup();
 
@@ -99,7 +100,6 @@ public class HeadPatTurn extends Module {
         }
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Pre event) {
         if (!Utils.canUpdate()) return;
@@ -117,7 +117,7 @@ public class HeadPatTurn extends Module {
         }
     }
 
-    public enum SpinMode {
+    private enum SpinMode {
         Client,
         Server
     }

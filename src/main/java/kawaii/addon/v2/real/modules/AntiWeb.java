@@ -14,9 +14,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import java.util.*;
 
+@SuppressWarnings("unused")
 public class AntiWeb extends Module {
 
-    public enum SwapMode {
+    private enum SwapMode {
         Normal,
         Silent,
         None
@@ -92,9 +93,8 @@ public class AntiWeb extends Module {
         restoreIfSwapped();
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
-    private void onTick(TickEvent.Pre event) {
+    private void onTick(TickEvent.Pre ignoredEvent) {
         if (mc.player == null || mc.level == null || mc.getConnection() == null) return;
 
         minedCooldowns.replaceAll((_, ticks) -> ticks - 1);

@@ -9,7 +9,8 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BowItem;
-// claude fix pls
+
+@SuppressWarnings("unused")
 public class BowInstaPop extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
 
@@ -26,7 +27,7 @@ public class BowInstaPop extends Module {
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre event) {
+    private void onTick(TickEvent.Pre ignoredEvent) {
         if (mc.player == null || mc.gameMode == null) return;
         if (!mc.options.keyUse.isDown()) return;
 

@@ -18,6 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import static kawaii.addon.v2.real.util.FilePath.space;
 import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
+@SuppressWarnings("unused")
 public class Troll extends Module {
     public Troll() {
         super(KawaiiAddon.CATEGORY, "troll", "Changes some stuff. :)");
@@ -31,25 +32,21 @@ public class Troll extends Module {
     private static final int REPLY_COOLDOWN = 40;
     private int replyCooldown = 0;
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onKeyInput(KeyInputEvent event) {
         ticksSinceLastInput = 0;
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onMouseClick(MouseClickEvent event) {
         ticksSinceLastInput = 0;
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onMouseScroll(MouseScrollEvent event) {
         ticksSinceLastInput = 0;
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onReceiveMessage(ReceiveMessageEvent event) {
         if (mc.player == null) return;
@@ -67,7 +64,7 @@ public class Troll extends Module {
         replyCooldown = REPLY_COOLDOWN;
     }
 
-    public enum Sound {
+    private enum Sound {
         TAKING_TOO_LONG("your_taking_too_long_event"),
         YOUR_LONG("your_long_event");
         public final SoundEvent sound;
@@ -77,7 +74,6 @@ public class Troll extends Module {
         }
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Pre event) {
         if (mc.player == null) return;

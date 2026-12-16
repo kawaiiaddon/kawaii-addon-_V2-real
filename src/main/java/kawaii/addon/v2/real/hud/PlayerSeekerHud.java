@@ -26,7 +26,7 @@ public class PlayerSeekerHud extends HudElement {
 
     public static final HudElementInfo<PlayerSeekerHud> INFO = new HudElementInfo<>(KawaiiAddon.HUD_GROUP, "PlayerSeeker", "Displays info about nearby players.", PlayerSeekerHud::new);
 
-    public enum DisplayMode {
+    private enum DisplayMode {
         Coords,
         Distance,
         Both

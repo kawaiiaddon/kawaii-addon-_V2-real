@@ -7,6 +7,7 @@ import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 
+@SuppressWarnings("unused")
 public class Cape extends Module {
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
@@ -20,7 +21,7 @@ public class Cape extends Module {
         super(KawaiiAddon.CATEGORY, "Capes", "Get a cape (client-side only).");
     }
 
-    public enum Capes{
+    public enum Capes {
         kawaii, cat, idk, turtle, hutao, vape, RETRO, h0rny, astolfo, RusherHack, phobos, Shoreline, future, RGB
     }
 
@@ -52,9 +53,8 @@ public class Cape extends Module {
         .build()
     );
 
-    @SuppressWarnings("unused")
     @EventHandler
-    private void onTick(TickEvent.Post event) {
+    private void onTick(TickEvent.Post ignoredEvent) {
         if (capes.get() == Capes.RGB)
             RainbowCapeTexture.update(speed.get().floatValue(), alpha.get(), spread.get().floatValue());
     }
