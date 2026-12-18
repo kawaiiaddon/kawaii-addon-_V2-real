@@ -20,7 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
-@SuppressWarnings("unused")
 public class ChinaHat extends Module {
     private enum CosmeticType { Chinese_Hat, Halo, Cat_Ears }
 

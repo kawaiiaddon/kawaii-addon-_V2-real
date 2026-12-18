@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import java.util.*;
 
-@SuppressWarnings("unused")
 public class AntiWeb extends Module {
 
     private enum SwapMode {

@@ -7,7 +7,6 @@ import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 
-@SuppressWarnings("unused")
 public class Cape extends Module {
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 import java.util.*;
 
-@SuppressWarnings("unused")
 public class BlockTrap extends Module {
 
     public BlockTrap() {

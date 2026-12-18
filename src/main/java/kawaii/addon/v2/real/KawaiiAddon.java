@@ -46,7 +46,7 @@ public class KawaiiAddon extends MeteorAddon {
         Modules.get().add(new LegitSprint());
         Modules.get().add(new Perfect180());
         Modules.get().add(new KawaiiTweaks());
-        Modules.get().add(new ActionBarCensor());
+        Modules.get().add(new HUDCensor());
         Modules.get().add(new BowInstaPop());
         Modules.get().add(new BlockTrap());
         Modules.get().add(new AntiArmor());
@@ -89,7 +89,6 @@ public class KawaiiAddon extends MeteorAddon {
         return new GithubRepo("kawaiiaddon", "kawaii-addon-_V2-real");
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onFirstTick(TickEvent.Post event) {
         MeteorClient.EVENT_BUS.unsubscribe(this);

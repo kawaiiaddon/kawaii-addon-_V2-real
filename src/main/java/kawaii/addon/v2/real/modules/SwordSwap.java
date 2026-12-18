@@ -16,7 +16,6 @@ import net.minecraft.tags.ItemTags;
 
 import java.util.Objects;
 
-@SuppressWarnings("unused")
 public class SwordSwap extends Module {
 
     private enum SwapMode {

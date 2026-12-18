@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundEvent;
 import static kawaii.addon.v2.real.util.FilePath.space;
 import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
-@SuppressWarnings("unused")
 public class HeadPatTurn extends Module {
     private final SettingGroup sg = settings.getDefaultGroup();
 

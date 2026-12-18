@@ -9,7 +9,6 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.orbit.EventPriority;
 
-@SuppressWarnings("unused")
 public class LegitSprint extends Module {
 
     public LegitSprint() {

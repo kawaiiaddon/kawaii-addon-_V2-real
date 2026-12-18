@@ -18,7 +18,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import static kawaii.addon.v2.real.util.FilePath.space;
 import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
-@SuppressWarnings("unused")
 public class Troll extends Module {
     public Troll() {
         super(KawaiiAddon.CATEGORY, "troll", "Changes some stuff. :)");

@@ -8,7 +8,6 @@ import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 
-@SuppressWarnings("CallToPrintStackTrace")
 public class FriendSync extends Command {
 
     public FriendSync() {

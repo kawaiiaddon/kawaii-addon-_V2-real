@@ -12,7 +12,6 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.entity.player.Player;
 
 //"inspired" from blackout automoan :3
-
 public class AutoMeow extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
 

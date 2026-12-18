@@ -64,7 +64,6 @@ public class AntiArmor extends Module {
         toggle();
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onPreTick(TickEvent.Pre ignoredEvent) {
         if (mc.player == null) return;
