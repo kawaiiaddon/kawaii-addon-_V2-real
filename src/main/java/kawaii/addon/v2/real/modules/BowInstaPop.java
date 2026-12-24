@@ -9,7 +9,7 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BowItem;
-
+// claude fix pls
 public class BowInstaPop extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
 
@@ -22,11 +22,11 @@ public class BowInstaPop extends Module {
     );
 
     public BowInstaPop() {
-        super(KawaiiAddon.CATEGORY, "BowInstaPop (WIP)", "pops people using a bow or smth idk.");
+        super(KawaiiAddon.CATEGORY, "BowInstaPop", "pops people using a bow or smth idk.");
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre ignoredEvent) {
+    private void onTick(TickEvent.Pre event) {
         if (mc.player == null || mc.gameMode == null) return;
         if (!mc.options.keyUse.isDown()) return;
 

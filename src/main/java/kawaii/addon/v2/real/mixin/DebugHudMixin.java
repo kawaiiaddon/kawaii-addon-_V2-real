@@ -1,18 +1,17 @@
 package kawaii.addon.v2.real.mixin;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
+import net.minecraft.client.gui.components.debug.DebugColumn;
+import net.minecraft.client.gui.components.debug.DebugGroupContents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
 import kawaii.addon.v2.real.modules.CoordSpoofer;
 import kawaii.addon.v2.real.util.MathSecret;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.List;
 import java.util.Locale;
@@ -66,28 +65,7 @@ public class DebugHudMixin {
         }
     }
 
-    //26.2 & 26.1.2
-    @Inject(
-        method = "extractLines(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/List;Z)V",
-        at = @At("HEAD"),
-        require = 0
-    )
-    private void kawaii$spoofCoordLines3Arg(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft, CallbackInfo ci) {
-        kawaii$spoofLines(lines);
-    }
-
-    //26.3
-    @Inject(
-        method = "extractLines(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/List;ZI)V",
-        at = @At("HEAD"),
-        require = 0
-    )
-    private void kawaii$spoofCoordLines4Arg(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft, int scaledScreenWidth, CallbackInfo ci) {
-        kawaii$spoofLines(lines);
-    }
-
-    //26.4 & 26.4.1
-    @ModifyArgs(
+    @Redirect(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At(
             value = "INVOKE",
@@ -95,22 +73,7 @@ public class DebugHudMixin {
         ),
         require = 0
     )
-    private void kawaii$spoofColumnAdd(Args args) {
-        Object contents = args.get(0);
-        if (contents == null) return;
-        try {
-            java.lang.reflect.Method m;
-            try {
-                m = contents.getClass().getMethod("lines");
-            } catch (NoSuchMethodException e) {
-                m = contents.getClass().getDeclaredMethod("lines");
-                m.setAccessible(true);
-            }
-            Object out = m.invoke(contents);
-            if (out instanceof List<?>) {
-                //noinspection unchecked
-                kawaii$spoofLines((List<String>) out);
-            }
-        } catch (Throwable ignored) {}
+    private void kawaii$spoofColumnAdd(DebugColumn column, DebugGroupContents contents, GuiGraphicsExtractor graphics, Font font, int scaledScreenWidth) {
+        kawaii$spoofLines(contents.lines());
     }
 }

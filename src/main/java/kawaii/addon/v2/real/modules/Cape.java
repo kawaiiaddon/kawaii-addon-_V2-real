@@ -53,7 +53,7 @@ public class Cape extends Module {
     );
 
     @EventHandler
-    private void onTick(TickEvent.Post ignoredEvent) {
+    private void onTick(TickEvent.Post event) {
         if (capes.get() == Capes.RGB)
             RainbowCapeTexture.update(speed.get().floatValue(), alpha.get(), spread.get().floatValue());
     }

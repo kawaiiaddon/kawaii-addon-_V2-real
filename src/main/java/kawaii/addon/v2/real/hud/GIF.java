@@ -3,6 +3,8 @@ package kawaii.addon.v2.real.hud;
 import com.ibasco.image.gif.GifFrame;
 import com.ibasco.image.gif.GifImageReader;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import kawaii.addon.v2.real.KawaiiAddon;
 import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.EnumSetting;
@@ -13,7 +15,8 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture; //todo : removed in 26.4
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
@@ -58,7 +61,6 @@ public class GIF extends HudElement {
         .build()
     );
 
-
     private final Setting<Double> height = sg.add(new DoubleSetting.Builder()
         .name("height")
         .description("Stretch the cat in the y axis.")
@@ -89,7 +91,10 @@ public class GIF extends HudElement {
     private final List<Integer> frameDelaysMs = new ArrayList<>();
     private int gifWidth, gifHeight;
 
-    private DynamicTexture texture;
+    private TextureResources textureResources;
+    private GpuTexture gpuTexture;
+    private NativeImage frameImage;
+
     private boolean loaded;
     private boolean loadFailed;
     private int frameIndex;
@@ -125,11 +130,21 @@ public class GIF extends HudElement {
     }
 
     private void reset() {
-        if (texture != null) {
-            Minecraft.getInstance().getTextureManager().release(textureId);
-            texture.close();
-            texture = null;
+        Minecraft mc = Minecraft.getInstance();
+        if (textureId != null) {
+            mc.getTextureManager().release(textureId);
         }
+        if (textureResources != null) {
+            textureResources.close();
+            textureResources = null;
+        }
+        gpuTexture = null;
+
+        if (frameImage != null) {
+            frameImage.close();
+            frameImage = null;
+        }
+
         frames.clear();
         frameDelaysMs.clear();
         frameIndex = 0;
@@ -141,7 +156,7 @@ public class GIF extends HudElement {
         try (InputStream in = GIF.class.getResourceAsStream(gifPath)) {
             if (in == null) throw new IOException("Couldn't find " + gifPath + " on the classpath");
             try (GifImageReader reader = new GifImageReader(in, true)) {
-                gifWidth = reader.getMetadata().getWidth();
+                gifWidth  = reader.getMetadata().getWidth();
                 gifHeight = reader.getMetadata().getHeight();
 
                 while (reader.hasRemaining()) {
@@ -158,11 +173,13 @@ public class GIF extends HudElement {
 
             if (frames.isEmpty()) throw new IOException("No frames decoded from " + gifPath);
 
-            NativeImage image = new NativeImage(NativeImage.Format.RGBA, gifWidth, gifHeight, false);
-            writeFrame(image, 0);
+            frameImage = new NativeImage(NativeImage.Format.RGBA, gifWidth, gifHeight, false);
+            writeFrame(frameImage, 0);
 
-            texture = new DynamicTexture(() -> "uwu-blush-anime", image);
-            Minecraft.getInstance().getTextureManager().register(textureId, texture);
+            textureResources = TextureResources.from2dImage(() -> "uwu-blush-anime", frameImage);
+            gpuTexture = textureResources.texture();
+
+            Minecraft.getInstance().getTextureManager().registerProvider(textureId, new ExternalTextureProvider(textureResources));
 
             frameIndex = 0;
             frameDeadline = System.currentTimeMillis() + frameDelaysMs.getFirst();
@@ -175,14 +192,20 @@ public class GIF extends HudElement {
     }
 
     private void tick() {
-        if (frames.size() <= 1) return;
+        if (frames.size() <= 1 || !loaded) return;
 
         long now = System.currentTimeMillis();
         if (now < frameDeadline) return;
 
         frameIndex = (frameIndex + 1) % frames.size();
-        writeFrame(texture.getPixels(), frameIndex);
-        texture.upload();
+
+        writeFrame(frameImage, frameIndex);
+
+        frameImage.writeToGpuTexture(
+            RenderSystem.getDevice().createCommandEncoder(),
+            gpuTexture
+        );
+
         frameDeadline = now + frameDelaysMs.get(frameIndex);
     }
 
@@ -198,8 +221,8 @@ public class GIF extends HudElement {
     private static int toAbgr(int argb) {
         int a = (argb >>> 24) & 0xFF;
         int r = (argb >>> 16) & 0xFF;
-        int g = (argb >>> 8) & 0xFF;
-        int b = argb & 0xFF;
+        int g = (argb >>> 8)  & 0xFF;
+        int b =  argb        & 0xFF;
         return (a << 24) | (b << 16) | (g << 8) | r;
     }
 }

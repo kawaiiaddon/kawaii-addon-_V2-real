@@ -3,7 +3,7 @@ package kawaii.addon.v2.real.commands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import kawaii.addon.v2.real.util.BigRatString;
 import meteordevelopment.meteorclient.commands.Command;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 
 public class Rat extends Command {
     public Rat() {
@@ -12,7 +12,7 @@ public class Rat extends Command {
 
     //this doesn't rat you, it's a joke it shows ASCII art of a rat, the ASCII art source is in Class BigRatString.
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
         builder.executes(_ -> {
             BigRatString rat = new BigRatString();
             String[] lines = {

@@ -93,7 +93,7 @@ public class AntiWeb extends Module {
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre ignoredEvent) {
+    private void onTick(TickEvent.Pre event) {
         if (mc.player == null || mc.level == null || mc.getConnection() == null) return;
 
         minedCooldowns.replaceAll((_, ticks) -> ticks - 1);

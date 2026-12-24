@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Panorama.class)
 public class PanoramaMixin {
 
-    //26.2, 26.3, 26.4 & 26.4.1
     @Inject(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V",
         at = @At("HEAD"),
@@ -22,17 +21,6 @@ public class PanoramaMixin {
         require = 0
     )
     private void kawaii$overridePanorama3Arg(GuiGraphicsExtractor graphics, int width, int height, CallbackInfo ci) {
-        kawaii$applyOverride(graphics, ci);
-    }
-
-    //26.1.2
-    @Inject(
-        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZ)V",
-        at = @At("HEAD"),
-        cancellable = true,
-        require = 0
-    )
-    private void kawaii$overridePanorama4Arg(GuiGraphicsExtractor graphics, int width, int height, boolean shouldSpin, CallbackInfo ci) {
         kawaii$applyOverride(graphics, ci);
     }
 

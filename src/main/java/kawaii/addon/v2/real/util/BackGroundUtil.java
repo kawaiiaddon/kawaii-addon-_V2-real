@@ -3,10 +3,13 @@ package kawaii.addon.v2.real.util;
 import com.ibasco.image.gif.GifFrame;
 import com.ibasco.image.gif.GifImageReader;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines; //todo : removed in 26.4
-import net.minecraft.client.renderer.texture.DynamicTexture; //todo : removed in 26.4
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
@@ -28,10 +31,12 @@ public final class BackGroundUtil {
     private static final List<Integer> frameDelaysMs = new ArrayList<>();
     private static int gifWidth, gifHeight;
 
-    private static DynamicTexture texture;
+    private static TextureResources textureResources;
+    private static GpuTexture gpuTexture;
+    private static NativeImage frameImage;
+
     private static int frameIndex;
     private static long frameDeadline;
-
 
     private static volatile boolean active;
     private static boolean loaded;
@@ -79,11 +84,15 @@ public final class BackGroundUtil {
 
             if (frames.isEmpty()) throw new IOException("No frames decoded from " + RESOURCE_PATH);
 
-            NativeImage image = new NativeImage(NativeImage.Format.RGBA, gifWidth, gifHeight, false);
-            writeFrame(image, 0);
+            frameImage = new NativeImage(NativeImage.Format.RGBA, gifWidth, gifHeight, false);
+            writeFrame(frameImage, 0);
 
-            texture = new DynamicTexture(() -> "kawaii-bg", image);
-            mc.getTextureManager().register(VIDEO_TEXTURE, texture);
+            textureResources = TextureResources.from2dImage(() -> "kawaii-bg", frameImage);
+            gpuTexture = textureResources.texture();
+
+            mc.getTextureManager().registerProvider(
+                VIDEO_TEXTURE, new ExternalTextureProvider(textureResources)
+            );
 
             frameIndex    = 0;
             frameDeadline = System.currentTimeMillis() + frameDelaysMs.getFirst();
@@ -103,8 +112,13 @@ public final class BackGroundUtil {
         if (now < frameDeadline) return;
 
         frameIndex = (frameIndex + 1) % frames.size();
-        writeFrame(texture.getPixels(), frameIndex);
-        texture.upload();
+        writeFrame(frameImage, frameIndex);
+
+        frameImage.writeToGpuTexture(
+            RenderSystem.getDevice().createCommandEncoder(),
+            gpuTexture
+        );
+
         frameDeadline = now + frameDelaysMs.get(frameIndex);
     }
 
@@ -144,7 +158,7 @@ public final class BackGroundUtil {
         }
 
         context.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             textureIdentifier,
             0, 0,
             u, v,

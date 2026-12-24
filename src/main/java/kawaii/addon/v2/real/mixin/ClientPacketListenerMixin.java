@@ -1,7 +1,7 @@
 package kawaii.addon.v2.real.mixin;
 
-import meteordevelopment.meteorclient.systems.modules.Modules;
 import kawaii.addon.v2.real.modules.HUDCensor;
+import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import org.spongepowered.asm.mixin.Mixin;

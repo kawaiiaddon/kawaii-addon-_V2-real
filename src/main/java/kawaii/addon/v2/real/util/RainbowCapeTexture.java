@@ -1,7 +1,10 @@
 package kawaii.addon.v2.real.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.texture.DynamicTexture; //todo : removed in 26.4
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 import java.awt.Color;
@@ -13,13 +16,25 @@ public class RainbowCapeTexture {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(space, "cape/rgb_dynamic");
 
     private static NativeImage image;
-    private static DynamicTexture texture;
+    private static TextureResources textureResources;
+    private static GpuTexture gpuTexture;
 
     public static void init() {
-        if (texture != null) return;
+        if (textureResources != null) return;
         image = new NativeImage(64, 32, true);
-        texture = new DynamicTexture(() -> "kawaii_rgb_cape", image);
-        mc.getTextureManager().register(ID, texture);
+
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                image.setPixel(x, y, 0xFFFFFFFF);
+            }
+        }
+
+        textureResources = TextureResources.from2dImage(() -> "kawaii_rgb_cape", image);
+        gpuTexture = textureResources.texture();
+
+        mc.getTextureManager().registerProvider(
+            ID, new ExternalTextureProvider(textureResources)
+        );
     }
 
     public static void update(float speed, int alpha, float spread) {
@@ -29,8 +44,14 @@ public class RainbowCapeTexture {
         for (int y = 0; y < image.getHeight(); y++) {
             int rgb = Color.HSBtoRGB((float) t + y * spread, 0.8f, 1f) & 0xFFFFFF;
             int argb = (alpha << 24) | rgb;
-            for (int x = 0; x < image.getWidth(); x++) image.setPixel(x, y, argb);
+            for (int x = 0; x < image.getWidth(); x++) {
+                image.setPixel(x, y, argb);
+            }
         }
-        texture.upload();
+
+        image.writeToGpuTexture(
+            RenderSystem.getDevice().createCommandEncoder(),
+            gpuTexture
+        );
     }
 }

@@ -5,7 +5,8 @@ import kawaii.addon.v2.real.modules.Troll;
 import kawaii.addon.v2.real.util.PlayerPosition;
 import meteordevelopment.meteorclient.commands.Command;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+
 import java.util.Objects;
 
 public class Cuddle extends Command {
@@ -14,7 +15,7 @@ public class Cuddle extends Command {
     }
 
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
         builder.executes(_ -> {
             PlayerPosition pos = new PlayerPosition();
 
