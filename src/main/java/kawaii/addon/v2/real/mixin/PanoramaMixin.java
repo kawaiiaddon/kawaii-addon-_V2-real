@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Panorama.class)
 public class PanoramaMixin {
 
-    //26.2, 26.3 & 26.4
+    //26.2, 26.3, 26.4 & 26.4.1
     @Inject(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V",
         at = @At("HEAD"),

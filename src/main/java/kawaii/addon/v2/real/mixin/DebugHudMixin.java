@@ -86,7 +86,7 @@ public class DebugHudMixin {
         kawaii$spoofLines(lines);
     }
 
-    //26.4
+    //26.4 & 26.4.1
     @ModifyArgs(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At(

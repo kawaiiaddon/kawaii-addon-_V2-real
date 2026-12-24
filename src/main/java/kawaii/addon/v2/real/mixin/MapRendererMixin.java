@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(MapRenderer.class)
 public class MapRendererMixin {
 
-    //26.4
+    //26.4 & 26.4.1
     @Inject(
         method = "submit",
         at = @At("HEAD"),

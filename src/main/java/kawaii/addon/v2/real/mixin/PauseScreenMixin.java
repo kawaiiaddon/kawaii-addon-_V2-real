@@ -27,7 +27,7 @@ public class PauseScreenMixin {
     @Unique
     private static final int MARGIN = 8;
 
-    //26.4
+    //26.4 & 26.4.1
     @Inject(
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At("TAIL"),
