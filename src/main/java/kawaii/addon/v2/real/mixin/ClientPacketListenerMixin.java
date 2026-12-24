@@ -1,7 +1,7 @@
 package kawaii.addon.v2.real.mixin;
 
+import kawaii.addon.v2.real.modules.HUDCensor;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import kawaii.addon.v2.real.modules.ActionBarCensor;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,8 +14,10 @@ public class ClientPacketListenerMixin {
 
     @Inject(method = "setActionBarText", at = @At("HEAD"), cancellable = true)
     private void kawaii$onSetActionBarText(ClientboundSetActionBarTextPacket packet, CallbackInfo ci) {
-        ActionBarCensor module = Modules.get().get(ActionBarCensor.class);
-        if (module != null && module.isActive() && module.shouldHide(packet.text().getString())) {
+        Modules modules = Modules.get();
+        if (modules == null) return;
+        HUDCensor module = Modules.get().get(HUDCensor.class);
+        if (module != null && module.ab.get() && module.isActive()  && module.shouldHide(packet.text().getString())) {
             ci.cancel();
         }
     }
