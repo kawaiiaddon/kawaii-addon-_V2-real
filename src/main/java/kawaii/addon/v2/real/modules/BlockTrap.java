@@ -128,7 +128,7 @@ public class BlockTrap extends Module {
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre ignoredEvent) {
+    private void onTick(TickEvent.Pre event) {
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
 
         if (timer > 0) {

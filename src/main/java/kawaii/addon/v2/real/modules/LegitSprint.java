@@ -8,7 +8,9 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.orbit.EventPriority;
+//why :sob:
 
+//why huh? meteor client auto-sprint is kinda to blatant.
 public class LegitSprint extends Module {
 
     public LegitSprint() {

@@ -7,12 +7,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import kawaii.addon.v2.real.modules.CoordSpoofer;
 import kawaii.addon.v2.real.util.MathSecret;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import java.util.List;
 import java.util.Locale;
@@ -66,7 +64,7 @@ public class DebugHudMixin {
         }
     }
 
-    //26.2 & 26.1.2
+   //26.2 & 26.1.2
     @Inject(
         method = "extractLines(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/List;Z)V",
         at = @At("HEAD"),
@@ -84,33 +82,5 @@ public class DebugHudMixin {
     )
     private void kawaii$spoofCoordLines4Arg(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft, int scaledScreenWidth, CallbackInfo ci) {
         kawaii$spoofLines(lines);
-    }
-
-    //26.4 & 26.4.1
-    @ModifyArgs(
-        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/components/debug/DebugColumn;add(Lnet/minecraft/client/gui/components/debug/DebugGroupContents;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
-        ),
-        require = 0
-    )
-    private void kawaii$spoofColumnAdd(Args args) {
-        Object contents = args.get(0);
-        if (contents == null) return;
-        try {
-            java.lang.reflect.Method m;
-            try {
-                m = contents.getClass().getMethod("lines");
-            } catch (NoSuchMethodException e) {
-                m = contents.getClass().getDeclaredMethod("lines");
-                m.setAccessible(true);
-            }
-            Object out = m.invoke(contents);
-            if (out instanceof List<?>) {
-                //noinspection unchecked
-                kawaii$spoofLines((List<String>) out);
-            }
-        } catch (Throwable ignored) {}
     }
 }

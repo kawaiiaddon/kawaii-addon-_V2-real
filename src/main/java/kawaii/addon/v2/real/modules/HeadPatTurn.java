@@ -12,7 +12,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 import static kawaii.addon.v2.real.util.FilePath.space;
-import static kawaii.addon.v2.real.util.SoundUtils.createUISound;
 
 public class HeadPatTurn extends Module {
     private final SettingGroup sg = settings.getDefaultGroup();
@@ -84,7 +83,7 @@ public class HeadPatTurn extends Module {
     private void startSound() {
         if (spinSound != null) return;
 
-        spinSound = createUISound(
+        spinSound = SimpleSoundInstance.forUI(
             SPINNY_SOUND,
             pitch.get().floatValue(),
             volume.get().floatValue()

@@ -56,7 +56,7 @@ public class SwordSwap extends Module {
     }
 
     @EventHandler
-    private void onTick(TickEvent.Pre ignoredEvent) {
+    private void onTick(TickEvent.Pre event) {
         if (mc.player == null || mc.getConnection() == null) return;
 
         int currentSlot = mc.player.getInventory().getSelectedSlot();
