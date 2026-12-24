@@ -20,7 +20,7 @@ public class Cape extends Module {
         super(KawaiiAddon.CATEGORY, "Capes", "Get a cape (client-side only).");
     }
 
-    public enum Capes{
+    public enum Capes {
         kawaii, cat, idk, turtle, hutao, vape, RETRO, h0rny, astolfo, RusherHack, phobos, Shoreline, future, RGB
     }
 
@@ -52,7 +52,6 @@ public class Cape extends Module {
         .build()
     );
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Post event) {
         if (capes.get() == Capes.RGB)

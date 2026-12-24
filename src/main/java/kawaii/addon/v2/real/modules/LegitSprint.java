@@ -14,7 +14,7 @@ import meteordevelopment.orbit.EventPriority;
 public class LegitSprint extends Module {
 
     public LegitSprint() {
-        super(KawaiiAddon.CATEGORY, "LegitSprint", "Bad AutoSprint Module");
+        super(KawaiiAddon.CATEGORY, "LegitSprint", "Bad AutoSprint Module.");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
@@ -25,7 +25,6 @@ public class LegitSprint extends Module {
         .build()
     );
 
-    @SuppressWarnings("unused")
     @EventHandler(priority = EventPriority.HIGH)
     private void onTickMovement(TickEvent.Post event) {
         mc.options.keySprint.setDown(mc.player != null && mc.isWindowActive() && !(nowatersprint.get() && mc.player.isInWater()));

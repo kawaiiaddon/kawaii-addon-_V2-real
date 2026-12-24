@@ -17,7 +17,7 @@ import net.minecraft.core.component.DataComponents;
 
 public class PacketEat extends Module {
 
-    public enum ThresholdMode {
+    private enum ThresholdMode {
         Health,
         Hunger,
         Any,
@@ -127,7 +127,6 @@ public class PacketEat extends Module {
         delayTicks = 0;
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Post event) {
         if (mc.player == null || mc.level == null || mc.getConnection() == null) return;

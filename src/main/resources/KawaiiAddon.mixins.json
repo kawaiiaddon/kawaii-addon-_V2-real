@@ -4,11 +4,16 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "AbstractClientPlayerEntityMixin",
+    "BossHealthOverlayMixin",
     "CapeLayerMixin",
+    "ChatScreenMixin",
+    "ClientPacketListenerMixin",
     "DebugHudMixin",
-    "InGameHudMixin",
+    "InventoryScreenMixin",
     "LoadingOverlayMixin",
     "MapRendererMixin",
+    "PanoramaMixin",
+    "PauseScreenMixin",
     "TitleScreenMixin",
     "meteor.FriendsMixin"
   ],

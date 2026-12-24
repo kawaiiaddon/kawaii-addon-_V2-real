@@ -98,7 +98,6 @@ public class HeadPatTurn extends Module {
         }
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Pre event) {
         if (!Utils.canUpdate()) return;
@@ -116,7 +115,7 @@ public class HeadPatTurn extends Module {
         }
     }
 
-    public enum SpinMode {
+    private enum SpinMode {
         Client,
         Server
     }

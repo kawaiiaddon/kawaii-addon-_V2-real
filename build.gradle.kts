@@ -1,7 +1,7 @@
 @file:Suppress("DEPRECATION")
 
 plugins {
-    id("fabric-loom") version "1.14-SNAPSHOT"
+    id("net.fabricmc.fabric-loom-remap")
 }
 
 base {

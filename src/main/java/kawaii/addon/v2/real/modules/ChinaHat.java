@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Random;
 
 public class ChinaHat extends Module {
-    public enum CosmeticType { Chinese_Hat, Halo, Cat_Ears }
+    private enum CosmeticType { Chinese_Hat, Halo, Cat_Ears }
 
     // How far below the top of the head the head "pivots" (used so ears follow head pitch)
     private static final double HEAD_PIVOT_DROP = 0.45;
@@ -233,7 +233,6 @@ public class ChinaHat extends Module {
         .build()
     );
 
-    @SuppressWarnings("unused")
     private final Setting<Double> particleRise = sgParticleMove.add(new DoubleSetting.Builder()
         .name("rise-height")
         .description("How high stars float up before fading.")
@@ -525,7 +524,6 @@ public class ChinaHat extends Module {
         }
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onRender3D(Render3DEvent event) {
         if (mc.player == null) return;

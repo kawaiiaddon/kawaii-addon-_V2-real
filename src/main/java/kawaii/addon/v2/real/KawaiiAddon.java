@@ -41,17 +41,15 @@ public class KawaiiAddon extends MeteorAddon {
         Modules.get().add(new AntiWeb());
         Modules.get().add(new SwordSwap());
         Modules.get().add(new OnDeathSFX());
-        Modules.get().add(new ActionBarCensor());
         Modules.get().add(new PacketEat());
         Modules.get().add(new AutoMeow());
         Modules.get().add(new LegitSprint());
         Modules.get().add(new Perfect180());
         Modules.get().add(new KawaiiTweaks());
-        Modules.get().add(new ActionBarCensor());
-        //patched
-        //Modules.get().add(new RockBreaker());
-        //wip
-        //Modules.get().add(new BowInstaPop());
+        Modules.get().add(new HUDCensor());
+        Modules.get().add(new BowInstaPop());
+        Modules.get().add(new BlockTrap());
+        Modules.get().add(new AntiArmor());
 
         // Commands
         Commands.add(new Cuddle());
@@ -91,7 +89,6 @@ public class KawaiiAddon extends MeteorAddon {
         return new GithubRepo("kawaiiaddon", "kawaii-addon-_V2-real");
     }
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onFirstTick(TickEvent.Post event) {
         MeteorClient.EVENT_BUS.unsubscribe(this);

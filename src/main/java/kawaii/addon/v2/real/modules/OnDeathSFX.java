@@ -54,9 +54,7 @@ public class OnDeathSFX extends Module {
         .build()
     );
 
-
-
-    public enum DeathSound {
+    private enum DeathSound {
         FAHHH(space, "fahhh_event"),
         VINEBOOM(space, "vine_boom_event"),
         METAL_PIPE(space, "metal-pipe_drop_event"),
@@ -74,7 +72,6 @@ public class OnDeathSFX extends Module {
 
     private boolean wasDead = false;
 
-    @SuppressWarnings("unused")
     @EventHandler
     private void onTick(TickEvent.Post event) {
         assert mc.player != null;
