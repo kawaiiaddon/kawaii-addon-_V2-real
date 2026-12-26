@@ -83,9 +83,13 @@ A **Meteor Client addon** for Minecraft 26.x that displays **catgirl images** + 
       - LegitSprint = Bad AutoSprint Module.
       - Perfect180 = Razer basilisk v4 pro mouse at home.
       - KawaiiTweaks = Mange tweaks in kawaii-addon.
+      - KawaiiSpear = does dammage ig :3 (1.21.11)
 
 ---
 
+Kawaiispear needs [volytra](https://github.com/Volizray/VolytraFly-Addon)
+
+---
 
 ## Installation 
 
