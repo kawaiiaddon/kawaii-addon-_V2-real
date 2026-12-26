@@ -47,9 +47,9 @@ public class KawaiiAddon extends MeteorAddon {
         Modules.get().add(new Perfect180());
         Modules.get().add(new KawaiiTweaks());
         Modules.get().add(new HUDCensor());
-        Modules.get().add(new BowInstaPop());
         Modules.get().add(new BlockTrap());
         Modules.get().add(new AntiArmor());
+        Modules.get().add(new kawaii.addon.v2.real.modules.kawaiispear.KawaiiSpear());
 
         // Commands
         Commands.add(new Cuddle());
